@@ -7,7 +7,7 @@
 **Элегантный комбайн для Windows и Android: персонализация Discord Rich Presence, анимированный интерфейс на видео-обоях, медиа-галерея и облачная Витрина тем**
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v12.8.0--rc.1-e11d48?style=for-the-badge" alt="Release v12.8.0-rc.1" />
+  <img src="https://img.shields.io/badge/Release-v12.9.0--rc.1-e11d48?style=for-the-badge" alt="Release v12.9.0-rc.1" />
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0ea5e9?style=for-the-badge&logo=windows&logoColor=white" alt="Windows x64" />
   <img src="https://img.shields.io/badge/Android-ARM64%20APK-10b981?style=for-the-badge&logo=android&logoColor=white" alt="Android ARM64 APK" />
   <img src="https://img.shields.io/badge/License-Proprietary%20Freeware-9333ea?style=for-the-badge" alt="Proprietary Freeware" />
@@ -31,19 +31,19 @@
 
 ## ⚡ Скачать и установить
 
-> **Актуальная версия:** `v12.8.0-rc.1` · **Windows 10/11 (x64)** & **Android 7.0+ (ARM64)**  
-> **Windows Setup:** `Vampire_Suite_12.8.0-rc.1_x64-setup.exe` (`10.4 МБ`) · **Android APK:** `Vampire_Suite_12.8.0-rc.1_Android_arm64.apk` (`14.7 МБ`)
+> **Актуальная версия:** `v12.9.0-rc.1` · **Windows 10/11 (x64)** & **Android 7.0+ (ARM64)**  
+> **Windows Setup:** `Vampire_Suite_12.9.0-rc.1_x64-setup.exe` (`10.65 МБ`) · **Android APK:** `Vampire_Suite_12.9.0-rc.1_Android_arm64.apk` (`15.32 МБ`)
 
 <div align="center">
 
-[![Download Windows Setup](https://img.shields.io/badge/⬇%20Скачать%20Windows%20v12.8.0--rc.1-e11d48?style=for-the-badge&logo=windows&logoColor=white)](https://yadi.sk/d/4jSVn4o4TeYnzg)
-[![Download Android APK](https://img.shields.io/badge/📱%20Скачать%20Android%20APK%20v12.8.0--rc.1-10b981?style=for-the-badge&logo=android&logoColor=white)](https://yadi.sk/d/gMeakGOD9NH33Q)
+[![Download Windows Setup](https://img.shields.io/badge/⬇%20Скачать%20Windows%20v12.9.0--rc.1-e11d48?style=for-the-badge&logo=windows&logoColor=white)](https://yadi.sk/d/VbvPt9hXPCSyLg)
+[![Download Android APK](https://img.shields.io/badge/📱%20Скачать%20Android%20APK%20v12.9.0--rc.1-10b981?style=for-the-badge&logo=android&logoColor=white)](https://yadi.sk/d/RtWbpLNOfvuOjg)
 [![Verify Checksum](https://img.shields.io/badge/🛡%20Проверить%20SHA--256%20%26%20VirusTotal-1e1b4b?style=for-the-badge)](SECURITY.md)
 
 </div>
 
-1. **Для Windows ПК:** скачайте **`Vampire_Suite_12.8.0-rc.1_x64-setup.exe`** — встроенное OTA-обновление само подтягивает свежие патчи с проверкой SHA-256.
-2. **Для Android:** скачайте подписанный **`Vampire_Suite_12.8.0-rc.1_Android_arm64.apk`**, разрешите установку из браузера/файлового менеджера и пользуйтесь без рута.
+1. **Для Windows ПК:** скачайте **`Vampire_Suite_12.9.0-rc.1_x64-setup.exe`** — встроенное OTA-обновление само подтягивает свежие патчи с проверкой SHA-256.
+2. **Для Android:** скачайте подписанный **`Vampire_Suite_12.9.0-rc.1_Android_arm64.apk`**, разрешите установку из браузера/файлового менеджера, авторизуйтесь по QR-коду или токену во вкладке **Discord** и транслируйте карточки прямо с телефона без ПК.
 3. Перед запуском вы можете за 10 секунд сверить контрольную сумму **SHA-256** или прогнать файл через **VirusTotal** — подробная инструкция в [SECURITY.md](SECURITY.md).
 
 <details>
@@ -113,10 +113,11 @@
 
 | Доступно на Android (`Mobile Edition`) | Только в Windows Desktop (`x64`) |
 | :--- | :--- |
-| 🔍 **Граббер R34 / Booru:** поиск, фильтры, теги, превью | 🎮 **Игровой спуфер и фарм значков:** требует `.exe`-процессы ПК и локальный Steam |
-| 🖼 **Библиотека и Галерея:** коллекции, GIF, видеоплеер, лайтбокс | 📡 **Локальный Discord IPC:** на Android мобильный Discord не открывает локальный RPC-пайп |
-| 🎨 **Оформление и Витрина тем:** видео-обои с телефона, арт-карточки, публикация в облако | 🎙 **VoiceFX & Soundpad:** использует аудиоподсистему Windows WASAPI |
-| ✨ **Studio Pro и Профили:** конструкторы карточек, статистика, резервный синк с ПК | 🪟 **Системный трей, Mini-HUD и глобальные хоткеи** |
+| 📡 **Discord QR-вход & Live RPC с телефона:** вход по QR (`Remote Auth v2`) и прямая трансляция артов R34, Studio-карточек и игр через Discord Gateway без ПК | 🎮 **Локальный IPC & Автодетект Steam/.exe:** системный перехват локальных запусков ПК |
+| 🔍 **Граббер R34 / Booru:** поиск, фильтры, теги, превью, отправка в Discord с телефона | 🎙 **VoiceFX & Soundpad:** использует аудиоподсистему Windows WASAPI |
+| 🖼 **Библиотека и Галерея:** коллекции, GIF, видеоплеер, лайтбокс, пульт ротации | 🪟 **Системный трей, Mini-HUD и глобальные хоткеи** |
+| 🎨 **Оформление и Витрина тем:** видео-обои с телефона, арт-карточки, публикация в облако | |
+| ✨ **Studio Pro, Игры в RPC и Профили:** конструкторы карточек, каталог игр, статистика, облачный синк | |
 
 ---
 
