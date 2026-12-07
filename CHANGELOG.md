@@ -4,6 +4,14 @@ All notable user-facing updates for **Vampire Suite**.
 
 ---
 
+## [12.9.1-rc.1] — Android Background KeepAlive Service & Remote Auth QR Fix
+### Fixed & Improved
+- **Стабильная работа в фоне на Android (`VampireKeepAliveService`):** добавлен нативный Foreground Service (`dataSync`) с `PARTIAL_WAKE_LOCK`, `WifiLock` и тихим статус-уведомлением (с кнопкой «Остановить») — Realme UI / ColorOS / MIUI больше не замораживают приложение при переключении в Discord или блокировке экрана (`os error 103`).
+- **Надёжный обмен токена QR-входа (`/users/@me/remote-auth/login`):** добавлены клиентские заголовки Discord (`User-Agent`, `Referer`, `X-Super-Properties`, `X-Discord-Locale`), 15/20-секундные WebSocket Ping-кадры и точный разбор статуса/капчи в случае ограничений сети.
+- **Ускоренный реконнект Gateway:** снижена задержка переподключения до 2 секунд при смене Wi-Fi ↔ 4G.
+
+---
+
 ## [12.9.0-rc.1] — Android Live Discord RPC, QR Login & Mobile UI Redesign
 ### Added & Improved
 - **Прямая трансляция карточек в Discord с Android без ПК:** добавлен встроенный клиент **Discord Gateway v10** — арты из Граббера/Библиотеки, карточки **Studio Pro**, выбранные игры из раздела «Игры в RPC» и опциональный **Custom Status** теперь ставятся в ваш профиль Discord прямо со смартфона (включая резолв внешних картинок и ассетов).
