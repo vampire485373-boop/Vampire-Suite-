@@ -7,7 +7,7 @@
 **Элегантный десктопный комбайн для персонализации Discord Rich Presence, анимированного интерфейса на видео-обоях, медиа-галереи и аудио-инструментов на Windows**
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v12.7.0--rc.1-e11d48?style=for-the-badge" alt="Release v12.7.0-rc.1" />
+  <img src="https://img.shields.io/badge/Release-v12.7.1--rc.1-e11d48?style=for-the-badge" alt="Release v12.7.1-rc.1" />
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0ea5e9?style=for-the-badge&logo=windows&logoColor=white" alt="Windows x64" />
   <img src="https://img.shields.io/badge/License-Proprietary%20Freeware-9333ea?style=for-the-badge" alt="Proprietary Freeware" />
   <img src="https://img.shields.io/badge/OTA-SHA--256%20Verified-10b981?style=for-the-badge" alt="SHA-256 Verified" />
@@ -31,17 +31,17 @@
 
 ## ⚡ Скачать и установить
 
-> **Актуальная версия:** `v12.7.0-rc.1` (Windows 10 / 11 · x64)  
-> **Установщик:** `Vampire_Suite_12.7.0-rc.1_x64-setup.exe` · `10.7 МБ`
+> **Актуальная версия:** `v12.7.1-rc.1` (Windows 10 / 11 · x64)  
+> **Установщик:** `Vampire_Suite_12.7.1-rc.1_x64-setup.exe` · `10.4 МБ`
 
 <div align="center">
 
-[![Download Installer](https://img.shields.io/badge/⬇%20Скачать%20установщик%20v12.7.0--rc.1-e11d48?style=for-the-badge)](https://yadi.sk/d/hQ44vv4ytXQ-KA)
+[![Download Installer](https://img.shields.io/badge/⬇%20Скачать%20установщик%20v12.7.1--rc.1-e11d48?style=for-the-badge)](https://yadi.sk/d/WAuX4GgHrA8MQA)
 [![Verify Checksum](https://img.shields.io/badge/🛡%20Проверить%20SHA--256-1e1b4b?style=for-the-badge)](SECURITY.md)
 
 </div>
 
-1. Скачайте официальный установщик **`Vampire_Suite_12.7.0-rc.1_x64-setup.exe`**.
+1. Скачайте официальный установщик **`Vampire_Suite_12.7.1-rc.1_x64-setup.exe`**.
 2. При желании сверьте контрольную сумму **SHA-256** по инструкции в [SECURITY.md](SECURITY.md).
 3. Запустите установщик — встроенная система **OTA-обновлений** автоматически предложит свежие патчи прямо внутри приложения.
 
