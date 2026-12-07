@@ -1,23 +1,76 @@
 # Security & Release Verification Policy
 
-Vampire Suite releases are delivered exclusively as signed/checksum-verified Windows installers.
+Vampire Suite releases are delivered as checksum-verified binaries for Windows (`x64`) and Android (`ARM64`).  
+Even though the project is **Closed Source**, every release includes reproducible integrity hashes, minimal OS permissions, and self-verification guides so you can confirm there is no malware before running anything.
 
-## Official Release Checksums
+---
 
-| Version | Installer File | Size | SHA-256 |
-| :--- | :--- | :--- | :--- |
-| **`v12.7.1-rc.1`** | `Vampire_Suite_12.7.1-rc.1_x64-setup.exe` | `10 894 336` bytes | `1d0c04ad3fa3a45aeca22a7259327f2607d6b7cd03df694fd37ed700a3fca1bc` |
-| `v12.7.0-rc.1` | `Vampire_Suite_12.7.0-rc.1_x64-setup.exe` | `10 736 640` bytes | `eee3b8375aa696cc73b200b7dba8dbe239601c4f617b573dd4049b76eff0c76d` |
-| `v12.6.1-rc.1` | `Vampire_Suite_12.6.1-rc.1_x64-setup.exe` | `10 703 872` bytes | `d9eaf9f2878728103fb721c6085bdff9d700007aa68c987028fb749fcd742e83` |
+## 1. Official Release Checksums & VirusTotal
 
-### How to Verify Your Installer (PowerShell)
+| Platform & Version | File | Size | SHA-256 | VirusTotal |
+| :--- | :--- | :--- | :--- | :--- |
+| **Windows `v12.8.0-rc.1`** | `Vampire_Suite_12.8.0-rc.1_x64-setup.exe` | `10 890 752` bytes | `efbaff7d8910dd6e5a86f2784d6cd054a771213cd610bd50820fe53f27906ee5` | [Check on VirusTotal](https://www.virustotal.com/gui/file/efbaff7d8910dd6e5a86f2784d6cd054a771213cd610bd50820fe53f27906ee5) |
+| **Android `v12.8.0-rc.1`** | `Vampire_Suite_12.8.0-rc.1_Android_arm64.apk` | `15 379 782` bytes | `c594d2aec734a816208083c23919bed179f783b68ed338d6dd45c513a628a341` | [Check on VirusTotal](https://www.virustotal.com/gui/file/c594d2aec734a816208083c23919bed179f783b68ed338d6dd45c513a628a341) |
+| Windows `v12.7.1-rc.1` | `Vampire_Suite_12.7.1-rc.1_x64-setup.exe` | `10 894 336` bytes | `1d0c04ad3fa3a45aeca22a7259327f2607d6b7cd03df694fd37ed700a3fca1bc` | — |
+| Windows `v12.7.0-rc.1` | `Vampire_Suite_12.7.0-rc.1_x64-setup.exe` | `10 736 640` bytes | `eee3b8375aa696cc73b200b7dba8dbe239601c4f617b573dd4049b76eff0c76d` | — |
 
-```powershell
-Get-FileHash .\Vampire_Suite_12.7.1-rc.1_x64-setup.exe -Algorithm SHA256
+### Local Antivirus Scan (Verified on Release Build)
+- **Microsoft Defender (`MpCmdRun.exe -Scan -ScanType 3`):**
+  - `Vampire_Suite_12.8.0-rc.1_x64-setup.exe` — `found no threats` (exit code `0`)
+  - `Vampire_Suite_12.8.0-rc.1_Android_arm64.apk` — `found no threats` (exit code `0`)
+
+---
+
+## 2. How to Verify Your Downloaded File Yourself
+
+### Windows (`x64-setup.exe`)
+1. Verify the SHA-256 checksum in PowerShell:
+   ```powershell
+   Get-FileHash .\Vampire_Suite_12.8.0-rc.1_x64-setup.exe -Algorithm SHA256
+   ```
+   Confirm the hash matches `EFBAFF7D8910DD6E5A86F2784D6CD054A771213CD610BD50820FE53F27906EE5`.
+2. Scan the downloaded file locally with Microsoft Defender:
+   ```powershell
+   Start-MpScan -ScanType CustomScan -ScanPath .\Vampire_Suite_12.8.0-rc.1_x64-setup.exe
+   ```
+3. You can also upload the file directly to [VirusTotal](https://www.virustotal.com/) to verify across 70+ engines.
+
+### Why Does Windows SmartScreen Sometimes Warn on `.exe`?
+- **No paid EV Code Signing certificate:** Microsoft SmartScreen flags almost every newly built independent `.exe` without a \$400+/year commercial EV certificate until it builds download reputation.
+- **Self-extracting gzip installer:** `Vampire_Suite_*_x64-setup.exe` is a compact single-file Rust installer that unpacks the desktop app to `%LOCALAPPDATA%\Vampire`. Some heuristic scanners flag packed installers generically by structure — which is why verifying SHA-256 and checking VirusTotal behavior/sandbox reports is always recommended.
+
+---
+
+## 3. Android APK Permissions & Certificate Transparency
+
+### Signing Certificate (`apksigner verify`)
+- **DN:** `CN=Vampire Suite, O=Vampire Studio, L=Moscow, C=RU`
+- **Certificate SHA-256:** `9dfa075c7db2b92f3e56a3f05d90fbc3e7efbc79b003e391688a9248c28dd55b`
+
+### Declared Permissions (`aapt2 dump permissions`)
+```text
+package: com.vampire.suite
+uses-permission: name='android.permission.INTERNET'
+permission: com.vampire.suite.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.vampire.suite.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
 ```
+- **No `CAMERA`, `RECORD_AUDIO`, `READ_CONTACTS`, `READ_SMS`, `ACCESS_FINE_LOCATION`, or background storage access.**
+- When you choose a wallpaper/video inside the app, Android's own system file picker grants temporary one-file access only to the item you tap.
 
-Make sure the printed hash matches `1D0C04AD3FA3A45AECA22A7259327F2607D6B7CD03DF694FD37ED700A3FCA1BC` before running setup.
+---
 
-## Reporting a Bug or Vulnerability
+## 4. Network & Data Handling Guarantees
 
-Please report bugs or security concerns privately or via [GitHub Issues](../../issues) without publishing sensitive account tokens or personal session files.
+- **Local secrets encryption:** Any optional user API keys (e.g., Booru / Cloud backup keys) are stored locally using **VSEC1 / HWID-bound authenticated encryption** inside your app data directory (`%LOCALAPPDATA%\Vampire` on Windows, private app sandbox on Android).
+- **Zero telemetry / zero miners:** The client only connects to public media boards you query, the theme showcase service, your optional WebDAV/cloud sync, and local Discord IPC on Windows. You can audit active connections anytime on Windows:
+  ```powershell
+  Get-Process vampire-suite -ErrorAction SilentlyContinue | ForEach-Object {
+    Get-NetTCPConnection -OwningProcess $_.Id -ErrorAction SilentlyContinue
+  } | Select-Object LocalAddress, LocalPort, RemoteAddress, RemotePort, State
+  ```
+
+---
+
+## Reporting a Bug or Security Concern
+
+Please report bugs or security issues via [GitHub Issues](../../issues) without publishing sensitive account tokens or personal session files.

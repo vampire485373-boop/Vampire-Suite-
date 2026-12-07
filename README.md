@@ -4,21 +4,21 @@
 
 # 🦇 VAMPIRE SUITE
 
-**Элегантный десктопный комбайн для персонализации Discord Rich Presence, анимированного интерфейса на видео-обоях, медиа-галереи и аудио-инструментов на Windows**
+**Элегантный комбайн для Windows и Android: персонализация Discord Rich Presence, анимированный интерфейс на видео-обоях, медиа-галерея и облачная Витрина тем**
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v12.7.1--rc.1-e11d48?style=for-the-badge" alt="Release v12.7.1-rc.1" />
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0ea5e9?style=for-the-badge&logo=windows&logoColor=white" alt="Windows x64" />
+  <img src="https://img.shields.io/badge/Release-v12.8.0--rc.1-e11d48?style=for-the-badge" alt="Release v12.8.0-rc.1" />
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0ea5e9?style=for-the-badge&logo=windows&logoColor=white" alt="Windows x64" />
+  <img src="https://img.shields.io/badge/Android-ARM64%20APK-10b981?style=for-the-badge&logo=android&logoColor=white" alt="Android ARM64 APK" />
   <img src="https://img.shields.io/badge/License-Proprietary%20Freeware-9333ea?style=for-the-badge" alt="Proprietary Freeware" />
-  <img src="https://img.shields.io/badge/OTA-SHA--256%20Verified-10b981?style=for-the-badge" alt="SHA-256 Verified" />
 </p>
 
 <p>
-  <a href="#-скачать-и-установить">Скачать релиз</a> •
-  <a href="#-ключевые-возможности">Возможности</a> •
-  <a href="#-визуал-и-интерфейс">Интерфейс</a> •
+  <a href="#-скачать-и-установить">Скачать Windows / Android</a> •
+  <a href="#-мобильная-версия-android-apk">Android APK</a> •
+  <a href="#-безопасность-и-проверка-на-вирусы">Проверка на вирусы</a> •
   <a href="CHANGELOG.md">История версий</a> •
-  <a href="SECURITY.md">Безопасность и SHA-256</a>
+  <a href="SECURITY.md">SHA-256 и Аудит</a>
 </p>
 
 <br />
@@ -31,29 +31,29 @@
 
 ## ⚡ Скачать и установить
 
-> **Актуальная версия:** `v12.7.1-rc.1` (Windows 10 / 11 · x64)  
-> **Установщик:** `Vampire_Suite_12.7.1-rc.1_x64-setup.exe` · `10.4 МБ`
+> **Актуальная версия:** `v12.8.0-rc.1` · **Windows 10/11 (x64)** & **Android 7.0+ (ARM64)**  
+> **Windows Setup:** `Vampire_Suite_12.8.0-rc.1_x64-setup.exe` (`10.4 МБ`) · **Android APK:** `Vampire_Suite_12.8.0-rc.1_Android_arm64.apk` (`14.7 МБ`)
 
 <div align="center">
 
-[![Download Installer](https://img.shields.io/badge/⬇%20Скачать%20установщик%20v12.7.1--rc.1-e11d48?style=for-the-badge)](https://yadi.sk/d/WAuX4GgHrA8MQA)
-[![Verify Checksum](https://img.shields.io/badge/🛡%20Проверить%20SHA--256-1e1b4b?style=for-the-badge)](SECURITY.md)
+[![Download Windows Setup](https://img.shields.io/badge/⬇%20Скачать%20Windows%20v12.8.0--rc.1-e11d48?style=for-the-badge&logo=windows&logoColor=white)](https://yadi.sk/d/4jSVn4o4TeYnzg)
+[![Download Android APK](https://img.shields.io/badge/📱%20Скачать%20Android%20APK%20v12.8.0--rc.1-10b981?style=for-the-badge&logo=android&logoColor=white)](https://yadi.sk/d/gMeakGOD9NH33Q)
+[![Verify Checksum](https://img.shields.io/badge/🛡%20Проверить%20SHA--256%20%26%20VirusTotal-1e1b4b?style=for-the-badge)](SECURITY.md)
 
 </div>
 
-1. Скачайте официальный установщик **`Vampire_Suite_12.7.1-rc.1_x64-setup.exe`**.
-2. При желании сверьте контрольную сумму **SHA-256** по инструкции в [SECURITY.md](SECURITY.md).
-3. Запустите установщик — встроенная система **OTA-обновлений** автоматически предложит свежие патчи прямо внутри приложения.
+1. **Для Windows ПК:** скачайте **`Vampire_Suite_12.8.0-rc.1_x64-setup.exe`** — встроенное OTA-обновление само подтягивает свежие патчи с проверкой SHA-256.
+2. **Для Android:** скачайте подписанный **`Vampire_Suite_12.8.0-rc.1_Android_arm64.apk`**, разрешите установку из браузера/файлового менеджера и пользуйтесь без рута.
+3. Перед запуском вы можете за 10 секунд сверить контрольную сумму **SHA-256** или прогнать файл через **VirusTotal** — подробная инструкция в [SECURITY.md](SECURITY.md).
 
 <details>
-<summary>📋 Системные требования</summary>
+<summary>📋 Системные требования (Windows & Android)</summary>
 
-| Параметр | Минимум | Рекомендуется |
+| Платформа | Минимум | Рекомендуется |
 | :--- | :--- | :--- |
-| **ОС** | Windows 10 (64-bit) | Windows 11 (64-bit) |
-| **WebView** | Microsoft Edge WebView2 Runtime | Предустановлен в Windows 11 |
-| **ОЗУ** | 4 ГБ | 8+ ГБ (для тяжёлых видео-обоев) |
-| **Диск** | ~80 МБ свободного места | ~300 МБ под локальные медиа-обои |
+| **Windows ПК** | Windows 10 (64-bit), 4 ГБ ОЗУ, WebView2 | Windows 11 (64-bit), 8+ ГБ ОЗУ |
+| **Android** | Android 7.0 (API 24, ARM64), 3 ГБ ОЗУ | Android 11+, Android System WebView обновлён |
+| **Диск** | ~80 МБ свободного места | ~300 МБ под локальные видео-обои и кэш |
 
 </details>
 
@@ -107,7 +107,29 @@
 
 ---
 
-## 🛡 Политика проекта
+## 📱 Мобильная версия (Android APK)
+
+Нативный клиент на ядре **Rust + Tauri 2 Android** с адаптивной нижней навигацией, выдвижной шторкой на все 10 разделов и полной изоляцией данных внутри песочницы приложения.
+
+| Доступно на Android (`Mobile Edition`) | Только в Windows Desktop (`x64`) |
+| :--- | :--- |
+| 🔍 **Граббер R34 / Booru:** поиск, фильтры, теги, превью | 🎮 **Игровой спуфер и фарм значков:** требует `.exe`-процессы ПК и локальный Steam |
+| 🖼 **Библиотека и Галерея:** коллекции, GIF, видеоплеер, лайтбокс | 📡 **Локальный Discord IPC:** на Android мобильный Discord не открывает локальный RPC-пайп |
+| 🎨 **Оформление и Витрина тем:** видео-обои с телефона, арт-карточки, публикация в облако | 🎙 **VoiceFX & Soundpad:** использует аудиоподсистему Windows WASAPI |
+| ✨ **Studio Pro и Профили:** конструкторы карточек, статистика, резервный синк с ПК | 🪟 **Системный трей, Mini-HUD и глобальные хоткеи** |
+
+---
+
+## 🛡 Безопасность и проверка на вирусы
+
+Проект **закрыт (Closed Source)**, чтобы защитить инфраструктуру и авторские наработки от клонирования, но **любой пользователь может лично убедиться в чистоте файлов до запуска**:
+
+1. **Ноль опасных прав на Android:** согласно манифесту (`aapt2 dump permissions`), APK запрашивает **только `android.permission.INTERNET`**. Доступ к SMS, звонкам, контактам, камере, микрофону, геолокации и фоновому чтению диска отсутствует.
+2. **Независимая проверка хэша и VirusTotal:** у каждого релиза зафиксированы SHA-256 и прямые ссылки на проверку в **VirusTotal** и локальный прогон **Microsoft Defender (`found no threats`)** — инструкции и команды в **[SECURITY.md](SECURITY.md)**.
+3. **Почему Windows SmartScreen иногда предупреждает на `.exe`:** у бесплатного инди-приложения нет платного корпоративного EV-сертификата Microsoft за \$400+/год, а однофайловый установщик сам распаковывает бинарник в AppData. Это стандартная реакция SmartScreen на неподписанный софт, а не сигнатура вируса.
+4. **Прозрачный сетевой трафик:** клиент общается только с медиа-источниками (по вашему запросу), облачной Витриной тем, публичным каналом OTA/облака (если вы сами подключили синк) и локальным Discord на ПК — это легко проверить через `Get-NetTCPConnection` или любой локальный сниффер.
+
+## 📜 Лицензия и политика проекта
 
 **Vampire Suite** является **закрытым проприетарным ПО (Closed Source Freeware)**.  
 Исходный код приложения не публикуется в открытом доступе. Подробные условия использования указаны в [LICENSE](LICENSE) и [EULA.md](EULA.md).
@@ -116,6 +138,6 @@
 
 <div align="center">
 
-<sub>🦇 <b>Vampire Suite</b> · Windows Desktop Edition · <a href="CHANGELOG.md">Changelog</a> · <a href="SECURITY.md">Security</a> · <a href="../../issues">Сообщить об ошибке</a></sub>
+<sub>🦇 <b>Vampire Suite</b> · Windows & Android Edition · <a href="CHANGELOG.md">Changelog</a> · <a href="SECURITY.md">Security & VirusTotal</a> · <a href="../../issues">Сообщить об ошибке</a></sub>
 
 </div>
