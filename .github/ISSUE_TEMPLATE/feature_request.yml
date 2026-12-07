@@ -1,0 +1,12 @@
+name: "✨ Feature Request / Идея"
+description: "Suggest a new feature, theme preset, or improvement"
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Описание идеи"
+      placeholder: "Расскажите, какую функцию или улучшение вы хотели бы видеть в Vampire Suite..."
+    validations:
+      required: true

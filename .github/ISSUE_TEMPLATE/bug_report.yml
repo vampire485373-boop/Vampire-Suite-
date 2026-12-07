@@ -1,0 +1,35 @@
+name: "🐛 Bug Report / Сообщить об ошибке"
+description: "Report a bug or UI glitch in Vampire Suite"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Спасибо за отзыв! Пожалуйста, не прикрепляйте персональные токены, ключи или личные дампы."
+  - type: input
+    id: version
+    attributes:
+      label: "Версия Vampire Suite"
+      placeholder: "v12.6.1-rc.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: "Раздел приложения"
+      options:
+        - "Discord RPC / Studio Pro"
+        - "Оформление / Видео-обои / Витрина"
+        - "Медиа-граббер и Библиотека"
+        - "Игровой модуль и Значки"
+        - "VoiceFX / Soundpad"
+        - "Системный трей / Mini-HUD / OTA"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Что произошло и как воспроизвести?"
+      placeholder: "Опишите шаги воспроизведения и ожидаемое поведение..."
+    validations:
+      required: true
