@@ -4,6 +4,18 @@ All notable user-facing updates for **Vampire Suite**.
 
 ---
 
+## [12.9.2-rc.1] — Mobile UI Overhaul, Discord Safe Gateway (Anti-Ban) & Battery KeepAlive
+### Fixed & Improved
+- **Полная доработка мобильной вёрстки и прозрачности тем (`360×800`):** переведены токены палитр на RGB-каналы (исправлен прозрачный `TitleBar` и все полупрозрачные карточки), устранено обрезание переключателей в **Аккаунтах**, столкновение степперов `Страниц`/`Лимит` в **Граббере**, добавлена быстрая кнопка `НАЧАТЬ БЫСТРЫЙ СБОР` на телефоне, чистый `2×2` макет метрик в **Статистике** и упрощённый мобильный UI в **Настройках**, **Играх** и **Studio Pro**.
+- **Исправление превью в Граббере и Библиотеке на Android:** добавлен `referrerPolicy="no-referrer"` и аккуратный fallback при недоступности CDN — превью больше не ломаются об hotlink-защиту.
+- **Анти-бан защита Discord Mobile Gateway (`Safe Gateway`):**
+  - Включён по умолчанию режим `🛡 Анти-бан защита (Safe Gateway · ≥25с)` с минимальным интервалом между обновлениями `OP 3` и объединением частых нажатий.
+  - Реализовано корректное переподключение **Gateway `OP 6 Resume`** (`session_id`, `resume_gateway_url`, `last_seq`) вместо частых полных входов (`OP 2 Identify`).
+  - Добавлен дисковый кэш резолва картинок `external-assets` и circuit-breaker по заголовку `429 Retry-After` (`15–180с`), а `Custom Status` отключён по умолчанию при запуске.
+- **Усиленный фон Android (`VampireKeepAliveService`):** добавлен запрос исключения из оптимизации батареи (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`), быстрая кнопка «Без ограничений» в уведомлении при активном Doze-ограничении, `onTaskRemoved` и регулярный 45-секундный WakeLock-heartbeat с отображением времени работы.
+
+---
+
 ## [12.9.1-rc.1] — Android Background KeepAlive Service & Remote Auth QR Fix
 ### Fixed & Improved
 - **Стабильная работа в фоне на Android (`VampireKeepAliveService`):** добавлен нативный Foreground Service (`dataSync`) с `PARTIAL_WAKE_LOCK`, `WifiLock` и тихим статус-уведомлением (с кнопкой «Остановить») — Realme UI / ColorOS / MIUI больше не замораживают приложение при переключении в Discord или блокировке экрана (`os error 103`).

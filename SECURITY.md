@@ -9,8 +9,10 @@ Even though the project is **Closed Source**, every release includes reproducibl
 
 | Platform & Version | File | Size | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- | :--- |
-| **Windows `v12.9.1-rc.1`** | `Vampire_Suite_12.9.1-rc.1_x64-setup.exe` | `11 174 400` bytes | `012478fb25f81daea229c6d6d63ff7f4266a6c2cf0888cf4870f6829e1202cc0` | [Check on VirusTotal](https://www.virustotal.com/gui/file/012478fb25f81daea229c6d6d63ff7f4266a6c2cf0888cf4870f6829e1202cc0) |
-| **Android `v12.9.1-rc.1`** | `Vampire_Suite_12.9.1-rc.1_Android_arm64.apk` | `16 072 006` bytes | `273efedc9989d153543d7c4706fc81757cbe561ce96c6a38bb62c8ed09b8ca19` | [Check on VirusTotal](https://www.virustotal.com/gui/file/273efedc9989d153543d7c4706fc81757cbe561ce96c6a38bb62c8ed09b8ca19) |
+| **Windows `v12.9.2-rc.1`** | `Vampire_Suite_12.9.2-rc.1_x64-setup.exe` | `11 194 880` bytes | `03264a92a46fd383676ccc511c249ff1f66fab1b83223a557b3147f1d9e09bab` | [Check on VirusTotal](https://www.virustotal.com/gui/file/03264a92a46fd383676ccc511c249ff1f66fab1b83223a557b3147f1d9e09bab) |
+| **Android `v12.9.2-rc.1`** | `Vampire_Suite_12.9.2-rc.1_Android_arm64.apk` | `16 121 158` bytes | `0c4617bcbb1b3bff557e665910ea8b5c5a5d453667cbd1ae5c3dad054397852e` | [Check on VirusTotal](https://www.virustotal.com/gui/file/0c4617bcbb1b3bff557e665910ea8b5c5a5d453667cbd1ae5c3dad054397852e) |
+| Windows `v12.9.1-rc.1` | `Vampire_Suite_12.9.1-rc.1_x64-setup.exe` | `11 174 400` bytes | `012478fb25f81daea229c6d6d63ff7f4266a6c2cf0888cf4870f6829e1202cc0` | [Check on VirusTotal](https://www.virustotal.com/gui/file/012478fb25f81daea229c6d6d63ff7f4266a6c2cf0888cf4870f6829e1202cc0) |
+| Android `v12.9.1-rc.1` | `Vampire_Suite_12.9.1-rc.1_Android_arm64.apk` | `16 072 006` bytes | `273efedc9989d153543d7c4706fc81757cbe561ce96c6a38bb62c8ed09b8ca19` | [Check on VirusTotal](https://www.virustotal.com/gui/file/273efedc9989d153543d7c4706fc81757cbe561ce96c6a38bb62c8ed09b8ca19) |
 | Windows `v12.9.0-rc.1` | `Vampire_Suite_12.9.0-rc.1_x64-setup.exe` | `11 169 280` bytes | `f3c404c9fe4cb0932959bfcfe880b66feccd342decc13860edd9ce1270e9be99` | [Check on VirusTotal](https://www.virustotal.com/gui/file/f3c404c9fe4cb0932959bfcfe880b66feccd342decc13860edd9ce1270e9be99) |
 | Android `v12.9.0-rc.1` | `Vampire_Suite_12.9.0-rc.1_Android_arm64.apk` | `16 067 910` bytes | `b4a1b2e432096c66018ebccf71aa2bc2f6ebbddf178bbeffa64a6a5b9f706084` | [Check on VirusTotal](https://www.virustotal.com/gui/file/b4a1b2e432096c66018ebccf71aa2bc2f6ebbddf178bbeffa64a6a5b9f706084) |
 | Windows `v12.8.0-rc.1` | `Vampire_Suite_12.8.0-rc.1_x64-setup.exe` | `10 890 752` bytes | `efbaff7d8910dd6e5a86f2784d6cd054a771213cd610bd50820fe53f27906ee5` | [Check on VirusTotal](https://www.virustotal.com/gui/file/efbaff7d8910dd6e5a86f2784d6cd054a771213cd610bd50820fe53f27906ee5) |
@@ -20,8 +22,8 @@ Even though the project is **Closed Source**, every release includes reproducibl
 
 ### Local Antivirus Scan (Verified on Release Build)
 - **Microsoft Defender (`MpCmdRun.exe -Scan -ScanType 3`):**
-  - `Vampire_Suite_12.9.1-rc.1_x64-setup.exe` — `found no threats` (exit code `0`)
-  - `Vampire_Suite_12.9.1-rc.1_Android_arm64.apk` — `found no threats` (exit code `0`)
+  - `Vampire_Suite_12.9.2-rc.1_x64-setup.exe` — `found no threats` (exit code `0`)
+  - `Vampire_Suite_12.9.2-rc.1_Android_arm64.apk` — `found no threats` (exit code `0`)
 
 ---
 
@@ -30,12 +32,12 @@ Even though the project is **Closed Source**, every release includes reproducibl
 ### Windows (`x64-setup.exe`)
 1. Verify the SHA-256 checksum in PowerShell:
    ```powershell
-   Get-FileHash .\Vampire_Suite_12.9.1-rc.1_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\Vampire_Suite_12.9.2-rc.1_x64-setup.exe -Algorithm SHA256
    ```
-   Confirm the hash matches `012478FB25F81DAEA229C6D6D63FF7F4266A6C2CF0888CF4870F6829E1202CC0`.
+   Confirm the hash matches `03264A92A46FD383676CCC511C249FF1F66FAB1B83223A557B3147F1D9E09BAB`.
 2. Scan the downloaded file locally with Microsoft Defender:
    ```powershell
-   Start-MpScan -ScanType CustomScan -ScanPath .\Vampire_Suite_12.9.1-rc.1_x64-setup.exe
+   Start-MpScan -ScanType CustomScan -ScanPath .\Vampire_Suite_12.9.2-rc.1_x64-setup.exe
    ```
 3. You can also upload the file directly to [VirusTotal](https://www.virustotal.com/) to verify across 70+ engines.
 
@@ -59,10 +61,11 @@ uses-permission: name='android.permission.FOREGROUND_SERVICE'
 uses-permission: name='android.permission.FOREGROUND_SERVICE_DATA_SYNC'
 uses-permission: name='android.permission.WAKE_LOCK'
 uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'
 permission: com.vampire.suite.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 uses-permission: name='com.vampire.suite.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
 ```
-- **Background KeepAlive only:** `FOREGROUND_SERVICE_DATA_SYNC`, `WAKE_LOCK`, and `POST_NOTIFICATIONS` keep Discord QR login & Gateway presence alive when minimized or locked.
+- **Background KeepAlive only:** `FOREGROUND_SERVICE_DATA_SYNC`, `WAKE_LOCK`, `POST_NOTIFICATIONS`, and `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` keep Discord QR login & Gateway presence alive when minimized or locked without aggressive OS Doze throttling.
 - **No `CAMERA`, `RECORD_AUDIO`, `READ_CONTACTS`, `READ_SMS`, `ACCESS_FINE_LOCATION`, or background storage access.**
 - When you choose a wallpaper/video inside the app, Android's own system file picker grants temporary one-file access only to the item you tap.
 
