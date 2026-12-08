@@ -4,6 +4,21 @@ All notable user-facing updates for **Vampire Suite**.
 
 ---
 
+## [13.0.0-rc.1] — Eclipse & Capsule Edition (Dynamic Island PC/Android, Music Interception, QR Sync & v13 Hub)
+### Added & Improved
+- **Новая фирменная адаптивная иконка Android:** заменён стандартный значок на неоново-фиолетовую эмблему **Vampire Suite** (`mipmap-anydpi-v26` + все плотности `mdpi..xxxhdpi` + монохромный вектор `ic_stat_vampire` для статус-бара и капсул).
+- **Оптимизация под системные Капсулы Android + Аналог Капсулы для Windows ПК:**
+  - **Android:** поддержка метаданных **Honor Magic Capsule**, **Realme Mini Capsule / ColorOS Fluid Cloud**, **Xiaomi HyperIsland**, **MediaStyle** + встроенная интерактивная верхняя Капсула (`MobileCapsuleBar`) с учётом выреза камеры (`DisplayCutout`).
+  - **Windows ПК:** отдельное frameless-окно **`Vampire Capsule`** (`Dynamic Island`) по центру верха монитора — плавно раскрывается при наведении, показывает живой эквалайзер, обложку трека/арта и кнопки управления музыкой и Discord RPC.
+- **Перехват музыки на Android (`VampireMediaListenerService` + `MediaSessionManager`):** автоматическое распознавание треков из Spotify, Яндекс Музыки, YouTube Music, VK Музыки и SoundCloud с выводом в Капсулу и прямой трансляцией в Discord Gateway RPC (`Listening`).
+- **Аккаунты, безопасность и перенос:**
+  - Защита профиля паролем / PIN-кодом (10 000 раундов SHA-256 с солью + опция Panic 18+ при неверном пароле).
+  - Мгновенный перенос профиля **ПК ↔ Телефон** по QR-коду (`VAMP13:...`) и экспорт/импорт бандлов **`.vpack`** (тема + Studio + арты).
+- **Discord v13 Хаб:** сейф мульти-аккаунтов Discord с переключением в 1 клик, **Парный RPC (`Duo Sync`)**, **Wi-Fi пульт ПК ↔ Телефон (LAN `:37130` + QR/PIN)**, 2 кликабельные кнопки на Mobile Gateway, живые переменные `{game}`, `{track}`, `{artist}`, `{battery}`, `{art_count}` и личный **Webhook-архив** артов.
+- **Визуал, Android UX и Автопилот:** частицы поверх темы (`Сакура / Снег / Искры / Дождь / Матрица`), выбор шрифта, параллакс по гироскопу/мыши, аудио-реактивное свечение, лайки и полноразмерный предпросмотр тем в Витрине, кроп-редактор 1:1 под Discord, **Smart Schedule** (`00:00–06:00`), авто-эконом батареи `<15%`, Android **Quick Settings Tile** (`Vampire RPC`) и **Share Intent** (`Поделиться` из Telegram/браузера прямо в приложение).
+
+---
+
 ## [12.9.2-rc.1] — Mobile UI Overhaul, Discord Safe Gateway (Anti-Ban) & Battery KeepAlive
 ### Fixed & Improved
 - **Полная доработка мобильной вёрстки и прозрачности тем (`360×800`):** переведены токены палитр на RGB-каналы (исправлен прозрачный `TitleBar` и все полупрозрачные карточки), устранено обрезание переключателей в **Аккаунтах**, столкновение степперов `Страниц`/`Лимит` в **Граббере**, добавлена быстрая кнопка `НАЧАТЬ БЫСТРЫЙ СБОР` на телефоне, чистый `2×2` макет метрик в **Статистике** и упрощённый мобильный UI в **Настройках**, **Играх** и **Studio Pro**.
