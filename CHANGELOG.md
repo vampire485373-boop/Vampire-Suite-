@@ -4,6 +4,18 @@ All notable user-facing updates for **Vampire Suite**.
 
 ---
 
+## [13.2.0-rc.1] — 3D Liquid Dynamic Island, Universal GPU (AMD/Intel/NVIDIA) & Ultra Power Guard
+### Added & Improved
+- **Универсальный мониторинг GPU (`AMD Radeon / Intel / NVIDIA`):** добавлен нативный сборщик Windows PDH (`\GPU Engine(*engtype_3D)\Utilization Percentage`) в пару к NVIDIA NVML — теперь загрузка 3D-движка GPU работает на **AMD Radeon (Vega 8 и др.)**, встроенной графике Intel и видеокартах NVIDIA.
+- **3D-обтекаемая Liquid-карточка и 60fps Win32 Spring Morph:**
+  - Заменены скачкообразный ресайз и двойные рамки: добавлена нативная 60fps spring-интерполяция размера и скруглённого региона `SetWindowPos` + `CreateRoundRectRgn`, монолитный Bento-блок «Нагрузка ПК + Погода» без лишних зазоров под обложкой, выпуклый 3D-купол сверху и мягкий 3D-наклон от курсора (`perspective(900px)`).
+- **Скрытие из Панели задач и Alt+Tab (`WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE`):** окно `Vampire Capsule` (и `Vampire HUD`) больше не отображается как отдельная вкладка рядом с основным окном в превью Панели задач и Alt+Tab.
+- **Глубокая оптимизация ОЗУ и энергопотребления WebView2:**
+  - Ленивое создание вспомогательных окон (`tray`, `hud`, `capsule`) только при реальном открытии и полное уничтожение WebView2 (`.destroy()`) при закрытии Острова или HUD — `0` лишних фоновых процессов и `0 МБ` памяти, когда окна не используются.
+  - Убран тяжёлый `backdrop-blur-md` и постоянные бесконечные анимации в покое с прозрачного окна, оптимизирована частота опроса телеметрии (`3 с` в пилюле / `1.5 с` при раскрытии) и добавлено кэширование дерева PID (`12 с`).
+
+---
+
 ## [13.1.1-rc.1] — Dynamic Island Pro, Free Drag, Active App & Game Adaptation
 ### Fixed & Improved
 - **Свободное перетаскивание, активное приложение и адаптация под игры (`Dynamic Island Pro`):**
