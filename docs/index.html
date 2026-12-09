@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vampire Suite v13.3 — 3D Dynamic Island Pro &amp; LAN-мост ПК ↔ Android</title>
+  <meta name="description" content="Плавающий 3D Dynamic Island для Windows и Android с живым WASAPI-спектром, микшером программ, Dropzone, Adaptive Accent, Discord RPC и Wi-Fi Airdrop :37130." />
+  <meta property="og:title" content="Vampire Suite v13.3 — 3D Dynamic Island Pro для Windows &amp; Android" />
+  <meta property="og:description" content="Dropzone на Остров, Adaptive Accent под обложку трека, WASAPI аудио-спектр + микшер программ и пульт ПК с телефона по Wi-Fi." />
+  <meta property="og:image" content="../assets/hero_banner.jpg" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #07040d;
+      --card: rgba(18, 12, 30, 0.72);
+      --border: rgba(168, 85, 247, 0.24);
+      --accent: #e879f9;
+      --accent2: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(217, 70, 239, 0.18), transparent 60%),
+        radial-gradient(800px 500px at 85% 10%, rgba(244, 63, 94, 0.15), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 4, 13, 0.78);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .badge-ver {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(232, 121, 249, 0.16); border: 1px solid rgba(232, 121, 249, 0.4); color: #f5d0fe;
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    @media (max-width: 680px) { .nav-links { display: none; } }
+
+    /* Hero */
+    .hero { padding: 56px 0 42px; text-align: center; }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 54px); font-weight: 900; line-height: 1.08;
+      letter-spacing: -0.02em; margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 20%, #f0abfc 60%, #fb7185 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: clamp(15px, 2vw, 18px); }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px;
+      border-radius: 14px; font-weight: 700; font-size: 14px; cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #d946ef, #e11d48);
+      color: #fff; border-color: rgba(255,255,255,0.2);
+      box-shadow: 0 12px 32px rgba(217, 70, 239, 0.34);
+    }
+    .btn-android {
+      background: rgba(16, 185, 129, 0.18); color: #a7f3d0;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: #e2e8f0; }
+
+    /* Interactive 3D Island Demo */
+    .demo-wrap {
+      max-width: 740px; margin: 0 auto 28px;
+      padding: 24px; border-radius: 24px;
+      background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .demo-caption { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .island-pill {
+      margin: 0 auto; max-width: 520px; border-radius: 999px;
+      background: linear-gradient(180deg, rgba(24, 15, 42, 0.96), rgba(10, 6, 18, 0.98));
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 34px rgba(232, 121, 249, 0.34), inset 0 1px 0 rgba(255,255,255,0.18);
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      cursor: pointer; transition: all .3s cubic-bezier(.22, 1, .36, 1);
+      user-select: none;
+    }
+    .island-pill.expanded { border-radius: 24px; padding: 18px; flex-direction: column; align-items: stretch; }
+    .island-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; }
+    .track-meta { display: flex; align-items: center; gap: 10px; text-align: left; min-width: 0; }
+    .cover-dot {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: grid; place-items: center; font-weight: 900; font-size: 14px;
+    }
+    .track-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { font-size: 11px; color: var(--muted); }
+    .eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; flex-shrink: 0; }
+    .eq span {
+      width: 3px; border-radius: 3px; background: var(--accent);
+      animation: eqAnim .9s ease-in-out infinite alternate;
+    }
+    .eq span:nth-child(2) { animation-delay: .15s; height: 14px; }
+    .eq span:nth-child(3) { animation-delay: .3s; height: 18px; }
+    .eq span:nth-child(4) { animation-delay: .45s; height: 10px; }
+    .eq span:nth-child(5) { animation-delay: .2s; height: 15px; }
+    @keyframes eqAnim { from { height: 5px; opacity: .55; } to { height: 18px; opacity: 1; } }
+
+    .island-extra { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
+    .island-pill.expanded .island-extra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 540px) { .island-pill.expanded .island-extra { grid-template-columns: 1fr; } }
+    .mini-box {
+      padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07); font-size: 11px;
+    }
+    .mini-box b { display: block; color: #fff; font-size: 13px; margin-top: 2px; }
+    .accent-presets { display: flex; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .chip {
+      font-size: 11px; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0;
+    }
+    .chip:hover { border-color: var(--accent); color: #fff; }
+
+    /* Poster */
+    .poster-box { margin: 28px auto 0; max-width: 960px; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+    .poster-box img { width: 100%; display: block; }
+
+    /* Feature Grid */
+    section { padding: 48px 0; }
+    .sec-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; text-align: center; }
+    .sec-sub { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card {
+      padding: 22px; border-radius: 20px; background: var(--card);
+      border: 1px solid var(--border); backdrop-filter: blur(12px);
+    }
+    .card h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 13px; color: var(--muted); }
+
+    /* Security */
+    .hash-box {
+      padding: 22px; border-radius: 20px; background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.28); font-size: 13px;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px; word-break: break-all; color: #a7f3d0;
+      background: rgba(0,0,0,0.35); padding: 8px 10px; border-radius: 10px; margin-top: 6px;
+    }
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 28px 0 42px; text-align: center; color: var(--muted); font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="../assets/vampire_icon.png" alt="Vampire Suite" />
+        <span>VAMPIRE SUITE</span>
+        <span class="badge-ver">v13.3.0-rc.1</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#bridge">LAN-мост :37130</a>
+        <a href="#security">SHA-256 &amp; Defender</a>
+        <a href="https://github.com/vampire485373-boop/Vampire-Suite-">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>3D Dynamic Island Pro<br/>для Windows и Android</h1>
+      <p>
+        Плавающая стеклянная капсула поверх окон с живым WASAPI-спектром, по-приложенческим микшером громкости,
+        Dropzone для Discord RPC, адаптивным цветом под обложку трека и Wi-Fi Airdrop между ПК и телефоном.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://yadi.sk/d/g0pyNh6NhoDrCw" target="_blank" rel="noopener">
+          ⬇ Скачать Windows x64 (11.36 МБ)
+        </a>
+        <a class="btn btn-android" href="https://yadi.sk/d/mT6uqv08nKCPbg" target="_blank" rel="noopener">
+          📱 Скачать Android APK (17.44 МБ)
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/vampire485373-boop/Vampire-Suite-" target="_blank" rel="noopener">
+          ★ Открыть GitHub
+        </a>
+      </div>
+
+      <div class="demo-wrap">
+        <div class="demo-caption">Интерактивное превью: нажмите на Остров, чтобы раскрыть, или выберите цвет обложки (Adaptive Accent)</div>
+        <div id="islandPill" class="island-pill" role="button" tabindex="0" aria-expanded="false">
+          <div class="island-top">
+            <div class="track-meta">
+              <div class="cover-dot" id="coverDot">V</div>
+              <div style="min-width:0">
+                <div class="track-title" id="trackTitle">Blood Moon Overdrive — Vampire Synth</div>
+                <div class="track-sub">WASAPI Live · Dropzone · Стрим-режим</div>
+              </div>
+            </div>
+            <div class="eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="island-extra">
+            <div class="mini-box">CPU / GPU (AMD·NVIDIA·Intel)<b>14% · 22% (51°C)</b></div>
+            <div class="mini-box">WASAPI Микшер<b>Chrome 72% · Discord 90%</b></div>
+            <div class="mini-box">LAN-мост :37130<b>Airdrop &amp; Буфер готовы</b></div>
+          </div>
+        </div>
+        <div class="accent-presets">
+          <button class="chip" data-accent="#e879f9" data-accent2="#f43f5e" data-title="Blood Moon Overdrive — Vampire Synth">🎨 Обложка: Sakura Neon</button>
+          <button class="chip" data-accent="#38bdf8" data-accent2="#6366f1" data-title="Night City Drive — Cyberwave">🎨 Обложка: Cyber Ice</button>
+          <button class="chip" data-accent="#34d399" data-accent2="#10b981" data-title="Emerald Mirage — Lo-Fi">🎨 Обложка: Emerald</button>
+          <button class="chip" data-accent="#fb7185" data-accent2="#f97316" data-title="Crimson Eclipse — Phonk">🎨 Обложка: Crimson</button>
+        </div>
+      </div>
+
+      <div class="poster-box">
+        <img src="../assets/hero_banner.jpg" alt="Vampire Suite v13.3 Promo" onerror="this.style.display='none'" />
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="sec-title">Что умеет Dynamic Island Pro (v13.3.0-rc.1)</h2>
+      <p class="sec-sub">Всё в одном лёгком бинарнике: без тяжёлых фоновых процессов и без потери FPS в играх</p>
+      <div class="grid">
+        <div class="card">
+          <h3>🎯 Dropzone прямо на Остров</h3>
+          <p>Перетащите картинку, GIF или ссылку прямо на плавающую пилюлю — мгновенная отправка в Discord RPC, на фон Капсулы или в личный Webhook-архив.</p>
+        </div>
+        <div class="card">
+          <h3>🎨 Adaptive Accent под обложку</h3>
+          <p>Остров считывает доминирующий цвет обложки играющего трека (Spotify, Яндекс.Музыка, VK, YT Music) и плавно перекрашивает 3D-бортик и неон-свечение.</p>
+        </div>
+        <div class="card">
+          <h3>🎚 Живой WASAPI спектр + микшер</h3>
+          <p>Реальный пиковый аудио-спектр на краях Капсулы и ползунки громкости отдельно для Игры, Браузера и Discord без открытия системного микшера Windows.</p>
+        </div>
+        <div class="card">
+          <h3>🕵️ Smart-уведомления и Стрим-режим</h3>
+          <p>Всплывающие баннеры Telegram / Discord / VK / Steam на ПК и Android + тумблер Стрим-режима, скрывающий личные уведомления и заголовки окон.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bridge">
+      <h2 class="sec-title">Связка ПК ↔ Телефон по Wi-Fi (LAN :37130)</h2>
+      <p class="sec-sub">Полный контроль компьютера с Android в локальной сети по 6-значному PIN-коду и QR</p>
+      <div class="grid">
+        <div class="card">
+          <h3>📊 Удалённый мониторинг и пульт</h3>
+          <p>Отошли от ПК — видите загрузку CPU / GPU / RAM, активную игру или трек, регулируете громкость программ и управляете питанием (Блокировка, Сон, Таймер 30м).</p>
+        </div>
+        <div class="card">
+          <h3>⚡ Общий буфер + Wi-Fi Airdrop</h3>
+          <p>Забирайте буфер обмена с ПК и отправляйте ссылки, текст или фото/GIF с телефона прямо в буфер ПК, на обои рабочего стола, в Библиотеку или в Discord RPC.</p>
+        </div>
+        <div class="card">
+          <h3>🛡 Игровой Anti-Focus (WS_EX_NOACTIVATE)</h3>
+          <p>Капсула не забирает фокус у полноэкранных игр, поддерживает Click-Through («сквозь клики») и не светится отдельной вкладкой в Панели задач и Alt+Tab.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <h2 class="sec-title">Прозрачная проверка безопасности (SHA-256)</h2>
+      <p class="sec-sub">Перед запуском проверьте хэш файла и отчёт Microsoft Defender / VirusTotal</p>
+      <div class="hash-box">
+        <div><strong>Windows x64 Setup:</strong> <code>Vampire_Suite_13.3.0-rc.1_x64-setup.exe</code> (`11 916 288` bytes) — Defender: <b>0 threats</b></div>
+        <div class="mono">FDCE8A4121C00C516BAC2534B55DDB8EC312AE0FB5A1F59B1E6D4A7A06FB9C68</div>
+        <div style="margin-top:14px"><strong>Android ARM64 APK:</strong> <code>Vampire_Suite_13.3.0-rc.1_Android_arm64.apk</code> (`18 288 809` bytes) — Defender: <b>0 threats</b></div>
+        <div class="mono">BA578086B2D7CDA258FBDFDFEF23A8C14E5C056EC99513CF21202D936EF7053B</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Vampire Suite v13.3.0-rc.1 · Windows 10/11 x64 &amp; Android ARM64 ·
+      <a href="https://github.com/vampire485373-boop/Vampire-Suite-/blob/main/CHANGELOG.md" style="color:#e879f9">Changelog</a> ·
+      <a href="https://github.com/vampire485373-boop/Vampire-Suite-/blob/main/SECURITY.md" style="color:#e879f9">Security</a>
+    </div>
+  </footer>
+
+  <script>
+    const pill = document.getElementById('islandPill');
+    const toggle = () => {
+      const exp = pill.classList.toggle('expanded');
+      pill.setAttribute('aria-expanded', String(exp));
+    };
+    pill.addEventListener('click', toggle);
+    pill.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    document.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const a1 = btn.getAttribute('data-accent');
+        const a2 = btn.getAttribute('data-accent2');
+        const t = btn.getAttribute('data-title');
+        document.documentElement.style.setProperty('--accent', a1);
+        document.documentElement.style.setProperty('--accent2', a2);
+        document.getElementById('trackTitle').textContent = t;
+      });
+    });
+  </script>
+</body>
+</html>
