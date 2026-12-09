@@ -9,7 +9,7 @@ Even though the project is **Closed Source**, every release includes reproducibl
 
 | Platform & Version | File | Size | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- | :--- |
-| **Windows `v13.3.0-rc.1`** | `Vampire_Suite_13.3.0-rc.1_x64-setup.exe` | `6 988 288` bytes | `2a23d1be3441c652db57d8fdd101649765c7e51dbdc861990d256b135edbd7ea` | [Check on VirusTotal](https://www.virustotal.com/gui/file/2a23d1be3441c652db57d8fdd101649765c7e51dbdc861990d256b135edbd7ea) |
+| **Windows `v13.3.0-rc.1`** | `Vampire_Suite_13.3.0-rc.1_x64-setup.exe` | `11 916 288` bytes | `fdce8a4121c00c516bac2534b55ddb8ec312ae0fb5a1f59b1e6d4a7a06fb9c68` | [Check on VirusTotal](https://www.virustotal.com/gui/file/fdce8a4121c00c516bac2534b55ddb8ec312ae0fb5a1f59b1e6d4a7a06fb9c68) |
 | **Android `v13.3.0-rc.1`** | `Vampire_Suite_13.3.0-rc.1_Android_arm64.apk` | `18 288 809` bytes | `ba578086b2d7cda258fbdfdfef23a8c14e5c056ec99513cf21202d936ef7053b` | [Check on VirusTotal](https://www.virustotal.com/gui/file/ba578086b2d7cda258fbdfdfef23a8c14e5c056ec99513cf21202d936ef7053b) |
 | Windows `v13.2.1-rc.1` | `Vampire_Suite_13.2.1-rc.1_x64-setup.exe` | `11 701 248` bytes | `6580999fb578c2140b9b977419037a80a81589144421dcdf7c638417a0f47071` | [Check on VirusTotal](https://www.virustotal.com/gui/file/6580999fb578c2140b9b977419037a80a81589144421dcdf7c638417a0f47071) |
 | **Android `v13.2.0-rc.1`** | `Vampire_Suite_13.2.0-rc.1_Android_arm64.apk` | `17 084 585` bytes | `6cd1cbf2f1d6e4bdac586108befc4de69e61bc18c81f46eae6b4b6315819eb84` | [Check on VirusTotal](https://www.virustotal.com/gui/file/6cd1cbf2f1d6e4bdac586108befc4de69e61bc18c81f46eae6b4b6315819eb84) |
@@ -43,7 +43,7 @@ Even though the project is **Closed Source**, every release includes reproducibl
    ```powershell
    Get-FileHash .\Vampire_Suite_13.3.0-rc.1_x64-setup.exe -Algorithm SHA256
    ```
-   Confirm the hash matches `2A23D1BE3441C652DB57D8FDD101649765C7E51DBDC861990D256B135EDBD7EA`.
+   Confirm the hash matches `FDCE8A4121C00C516BAC2534B55DDB8EC312AE0FB5A1F59B1E6D4A7A06FB9C68`.
 2. Scan the downloaded file locally with Microsoft Defender:
    ```powershell
    Start-MpScan -ScanType CustomScan -ScanPath .\Vampire_Suite_13.2.1-rc.1_x64-setup.exe

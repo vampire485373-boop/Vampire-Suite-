@@ -32,7 +32,7 @@
 ## ⚡ Скачать и установить
 
 > **Актуальная версия:** `v13.3.0-rc.1` · **Windows 10/11 (x64)** & **Android 7.0+ (ARM64)**  
-> **Windows Setup:** `Vampire_Suite_13.3.0-rc.1_x64-setup.exe` (`6.66 МБ`) · **Android APK:** `Vampire_Suite_13.3.0-rc.1_Android_arm64.apk` (`17.44 МБ`)
+> **Windows Setup:** `Vampire_Suite_13.3.0-rc.1_x64-setup.exe` (`11.36 МБ`) · **Android APK:** `Vampire_Suite_13.3.0-rc.1_Android_arm64.apk` (`17.44 МБ`)
 
 <div align="center">
 
