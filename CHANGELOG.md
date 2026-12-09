@@ -4,6 +4,12 @@ All notable user-facing updates for **Vampire Suite**.
 
 ---
 
+## [13.2.1-rc.1] — Windows Hotfix: Instant Capsule / HUD / Tray Creation (No Freeze)
+### Fixed
+- **Устранено зависание `Не отвечает` при открытии Капсулы, HUD и трея:** переведено ленивое создание дочерних окон (`WebviewWindowBuilder::build`) в `async`-команды и фоновый поток `async_runtime::spawn`, чтобы не блокировать UI-поток Windows WebView2; стиль `WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE` применяется сразу после показа окна.
+
+---
+
 ## [13.2.0-rc.1] — 3D Liquid Dynamic Island, Universal GPU (AMD/Intel/NVIDIA) & Ultra Power Guard
 ### Added & Improved
 - **Универсальный мониторинг GPU (`AMD Radeon / Intel / NVIDIA`):** добавлен нативный сборщик Windows PDH (`\GPU Engine(*engtype_3D)\Utilization Percentage`) в пару к NVIDIA NVML — теперь загрузка 3D-движка GPU работает на **AMD Radeon (Vega 8 и др.)**, встроенной графике Intel и видеокартах NVIDIA.
