@@ -9,8 +9,8 @@ Even though the project is **Closed Source**, every release includes reproducibl
 
 | Platform & Version | File | Size | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- | :--- |
-| **Windows `v13.1.0-rc.1`** | `Vampire_Suite_13.1.0-rc.1_x64-setup.exe` | `11 411 456` bytes | `a719de6d0ff6db05bf12e441e85fbe9959e3199b165537a51a3dcf460b854182` | [Check on VirusTotal](https://www.virustotal.com/gui/file/a719de6d0ff6db05bf12e441e85fbe9959e3199b165537a51a3dcf460b854182) |
-| **Android `v13.1.0-rc.1`** | `Vampire_Suite_13.1.0-rc.1_Android_arm64.apk` | `17 035 433` bytes | `24b80bbf021b0093cbc47707b4aa451ef4f973584fc717c7ae517d32cd0e042e` | [Check on VirusTotal](https://www.virustotal.com/gui/file/24b80bbf021b0093cbc47707b4aa451ef4f973584fc717c7ae517d32cd0e042e) |
+| **Windows `v13.1.1-rc.1`** | `Vampire_Suite_13.1.1-rc.1_x64-setup.exe` | `11 440 128` bytes | `3711bd1254f456a6b1b194ff16868454288b85bcf111ce97e15c74ff294445a9` | [Check on VirusTotal](https://www.virustotal.com/gui/file/3711bd1254f456a6b1b194ff16868454288b85bcf111ce97e15c74ff294445a9) |
+| **Android `v13.1.1-rc.1`** | `Vampire_Suite_13.1.1-rc.1_Android_arm64.apk` | `17 072 297` bytes | `947f432d2cb324be239f09b84cfdadcdb88d52fa7b58b642ada5d1b4e600939b` | [Check on VirusTotal](https://www.virustotal.com/gui/file/947f432d2cb324be239f09b84cfdadcdb88d52fa7b58b642ada5d1b4e600939b) |
 | Windows `v13.0.0-rc.1` | `Vampire_Suite_13.0.0-rc.1_x64-setup.exe` | `11 458 560` bytes | `53ecb798dca9f859fafe688a15cddf93231f1f8bccf41c910cc54396ad0ca3c6` | [Check on VirusTotal](https://www.virustotal.com/gui/file/53ecb798dca9f859fafe688a15cddf93231f1f8bccf41c910cc54396ad0ca3c6) |
 | Android `v13.0.0-rc.1` | `Vampire_Suite_13.0.0-rc.1_Android_arm64.apk` | `16 949 417` bytes | `63ddc69feca98d011e44362ab9ac2970a3ac8be135eeb903ddbf34aa31501587` | [Check on VirusTotal](https://www.virustotal.com/gui/file/63ddc69feca98d011e44362ab9ac2970a3ac8be135eeb903ddbf34aa31501587) |
 | Windows `v12.9.2-rc.1` | `Vampire_Suite_12.9.2-rc.1_x64-setup.exe` | `11 194 880` bytes | `03264a92a46fd383676ccc511c249ff1f66fab1b83223a557b3147f1d9e09bab` | [Check on VirusTotal](https://www.virustotal.com/gui/file/03264a92a46fd383676ccc511c249ff1f66fab1b83223a557b3147f1d9e09bab) |
@@ -26,8 +26,8 @@ Even though the project is **Closed Source**, every release includes reproducibl
 
 ### Local Antivirus Scan (Verified on Release Build)
 - **Microsoft Defender (`MpCmdRun.exe -Scan -ScanType 3`):**
-  - `Vampire_Suite_13.1.0-rc.1_x64-setup.exe` — `found no threats` (exit code `0`)
-  - `Vampire_Suite_13.1.0-rc.1_Android_arm64.apk` — `found no threats` (exit code `0`)
+  - `Vampire_Suite_13.1.1-rc.1_x64-setup.exe` — `found no threats` (exit code `0`)
+  - `Vampire_Suite_13.1.1-rc.1_Android_arm64.apk` — `found no threats` (exit code `0`)
 
 ---
 
@@ -36,12 +36,12 @@ Even though the project is **Closed Source**, every release includes reproducibl
 ### Windows (`x64-setup.exe`)
 1. Verify the SHA-256 checksum in PowerShell:
    ```powershell
-   Get-FileHash .\Vampire_Suite_13.1.0-rc.1_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\Vampire_Suite_13.1.1-rc.1_x64-setup.exe -Algorithm SHA256
    ```
-   Confirm the hash matches `A719DE6D0FF6DB05BF12E441E85FBE9959E3199B165537A51A3DCF460B854182`.
+   Confirm the hash matches `3711BD1254F456A6B1B194FF16868454288B85BCF111CE97E15C74FF294445A9`.
 2. Scan the downloaded file locally with Microsoft Defender:
    ```powershell
-   Start-MpScan -ScanType CustomScan -ScanPath .\Vampire_Suite_13.1.0-rc.1_x64-setup.exe
+   Start-MpScan -ScanType CustomScan -ScanPath .\Vampire_Suite_13.1.1-rc.1_x64-setup.exe
    ```
 3. You can also upload the file directly to [VirusTotal](https://www.virustotal.com/) to verify across 70+ engines.
 

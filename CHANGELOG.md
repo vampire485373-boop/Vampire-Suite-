@@ -4,7 +4,7 @@ All notable user-facing updates for **Vampire Suite**.
 
 ---
 
-## [13.1.0-rc.1] — Dynamic Island Pro, Weather & GPU/CPU/RAM Monitor + Ultra Tray Memory Guard
+## [13.1.1-rc.1] — Dynamic Island Pro, Free Drag, Active App & Game Adaptation
 ### Fixed & Improved
 - **Свободное перетаскивание, активное приложение и адаптация под игры (`Dynamic Island Pro`):**
   - Остров можно свободно перетаскивать за любую область в любое место экрана с сохранением координат (и кнопкой сброса в центр).
