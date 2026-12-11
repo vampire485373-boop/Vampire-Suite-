@@ -4,6 +4,20 @@ All notable user-facing updates for **Vampire Suite**.
 
 ---
 
+## [14.2.0-rc.1] — 3D Liquid Glass C++ Island, Live Animated GIFs (RPC + Music), Custom BG & Quick Settings
+### Restored & Upgraded
+- **Картинки и анимированные GIF (Discord RPC + Музыка):**
+  - Исправлен мост `/cover` в [v13_hub.rs](file:///C:/Users/user/.gemini/antigravity/scratch/VampireTauri/src-tauri/src/v13_hub.rs): теперь при отсутствии музыки Остров автоматически подтягивает арт или живую GIF из активной карточки **Discord RPC** (`large_image`) и словаря ассетов (лимит увеличен до `8 МБ`).
+  - В C++ Остров (`vampire_capsule.exe`) встроен **многокадровый декодер и композитор GIF через WIC** (до 48 кадров, честные задержки `/grctlext/Delay` и disposal) — анимированные GIF с Kurumi/Rem и музыкальные обложки плавно двигаются внутри 3D-пилюли и карточки.
+- **Кастомный фон / GIF внутри Острова (`/bg`):**
+  - Возвращена загрузка пользовательского фона (поддержка `.gif`, `.png`, `.jpg`, `.webp`, как из `custom://capsule_bg`, так и по ссылке `https://...`) с учётом прозрачности `capsule_bg_opacity`.
+- **Настоящий 3D Liquid Glass дизайн:**
+  - Двойная глянцевая 3D-кромка (ледяной верхний бевел + внутреннее свечение в цвет обложки), **интерактивный 3D-блик по курсору** (`ID2D1RadialGradientBrush`), глянцевые 3D-кнопки и объёмная амбиент-тень.
+- **Все фишки из предыдущей версии прямо в нативном Острове:**
+  - Режимы свёрнутой пилюли (стрелка `›` + колесо мыши), быстрые настройки **`⚙`** (6 стилей, 4 режима в играх, тумблеры глазков/слов/акцента/стрим-режима, кнопка `↺ По центру`), личная заметка `capsule_note`, перетаскивание ползунков WASAPI-микшера и Dropzone с выбором (`📡 В RPC`, `🖼 На фон`, `📦 Архив`).
+
+---
+
 ## [14.1.0-rc.1] — Native C++ 60fps Dynamic Island (Direct2D) & Music SMTC Deadlock Fix
 ### Rewritten & Fixed
 - **Динамический Остров на Windows полностью переписан на нативный C++17 (`vampire_capsule.exe` — 326 КБ):**
