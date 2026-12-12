@@ -4,6 +4,18 @@ All notable user-facing updates for **Vampire Suite**.
 
 ---
 
+## [14.4.1-rc.1] — Game FPS / GPU Optimization, Zero-Idle Capsule & Direct-Flip HUD Fix
+### Fixed & Optimized
+- **Оптимизация GPU и FPS в играх (`main.cpp` + `App.tsx`):**
+  - Исправлен просад до ~10 FPS и 50% нагрузки на GPU: в нативном Острове `vampire_capsule.exe` добавлен **dirty-frame skip** — при отсутствии изменений состояния/анимации/курсора D2D-рендер и `UpdateLayeredWindow(528×388)` не вызываются вообще (`0%` нагрузки на фоне, `Sleep(55)` / `Sleep(180)` в играх / `Sleep(220)` при скрытии).
+  - Флаг `g_isActiveAudio` по умолчанию выключен (`false`), опрос моста `:37131` в игре троттлится до `1100 мс`.
+  - Главное окно `VampireTauri` (`App.tsx`) теперь приостанавливает `<video>`-обои и фоновый RPC-поллинг не только при сворачивании (`document.hidden`), но и сразу при потере фокуса (`window blur`), когда поверх открыта игра или браузер.
+- **Удобный оверлей в играх и возврат Windows Direct-Flip (`MPO`):**
+  - В режиме **Скрывать в играх (`hide`)** окно капсулы реально скрывается через `ShowWindow(SW_HIDE)` — Windows DWM возвращает аппаратный Direct-Flip, убирая лишнюю композицию и инпут-лаг.
+  - В игровом режиме (`auto` / `clickthrough`) пилюля **всегда сквозная (`WS_EX_TRANSPARENT`)** и не перехватывает клики мышью, сжимается в компактный полупрозрачный мини-бейдж `118×24 px` (`⚡ CPU% · G%`, opacity `56%`) без тяжёлых теней, фоновых GIF и магнитного притяжения.
+
+---
+
 ## [14.4.0-rc.1] — 3D Magnetic Liquid Bubble, Music Progress Bar, RPC Sync & Smart Installer
 ### Added & Fixed
 - **Настоящий 3D Liquid Bubble + притяжение к мышке (`main.cpp`):**

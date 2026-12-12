@@ -9,7 +9,8 @@ Even though the project is **Closed Source**, every release includes reproducibl
 
 | Platform & Version | File | Size | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- | :--- |
-| **Windows `v14.4.0-rc.1`** | `Vampire_Suite_14.4.0-rc.1_x64-setup.exe` | `15 271 424` bytes | `3837509eced44f4ceeeaa90bbd5663870260aca7395aea8bc84f46ef683e198f` | [Check on VirusTotal](https://www.virustotal.com/gui/file/3837509eced44f4ceeeaa90bbd5663870260aca7395aea8bc84f46ef683e198f) |
+| **Windows `v14.4.1-rc.1`** | `Vampire_Suite_14.4.1-rc.1_x64-setup.exe` | `15 271 424` bytes | `e2ea3ada1015e74c32f180e2e749d412e539dd04102f7f2abc2f714902182d4c` | [Check on VirusTotal](https://www.virustotal.com/gui/file/e2ea3ada1015e74c32f180e2e749d412e539dd04102f7f2abc2f714902182d4c) |
+| Windows `v14.4.0-rc.1` | `Vampire_Suite_14.4.0-rc.1_x64-setup.exe` | `15 271 424` bytes | `3837509eced44f4ceeeaa90bbd5663870260aca7395aea8bc84f46ef683e198f` | [Check on VirusTotal](https://www.virustotal.com/gui/file/3837509eced44f4ceeeaa90bbd5663870260aca7395aea8bc84f46ef683e198f) |
 | Windows `v14.3.1-rc.1` | `Vampire_Suite_14.3.1-rc.1_x64-setup.exe` | `15 291 392` bytes | `3d71a833170b6be76ac02106753d3f2b01ed07b1db474fe401ed19cda5ca51f9` | [Check on VirusTotal](https://www.virustotal.com/gui/file/3d71a833170b6be76ac02106753d3f2b01ed07b1db474fe401ed19cda5ca51f9) |
 | Windows `v14.3.0-rc.1` | `Vampire_Suite_14.3.0-rc.1_x64-setup.exe` | `15 246 336` bytes | `a071907a3d5432b4194626fb19f047f26239323450b646f378cb0b1858a0f74d` | [Check on VirusTotal](https://www.virustotal.com/gui/file/a071907a3d5432b4194626fb19f047f26239323450b646f378cb0b1858a0f74d) |
 | Windows `v14.2.0-rc.1` | `Vampire_Suite_14.2.0-rc.1_x64-setup.exe` | `12 198 912` bytes | `6a198c47ebeeddff1d3a02cfd4e6517088bfb48140a67a5a7765730577d09795` | [Check on VirusTotal](https://www.virustotal.com/gui/file/6a198c47ebeeddff1d3a02cfd4e6517088bfb48140a67a5a7765730577d09795) |
@@ -38,7 +39,7 @@ Even though the project is **Closed Source**, every release includes reproducibl
 
 ### Local Antivirus Scan (Verified on Release Build)
 - **Microsoft Defender (`MpCmdRun.exe -Scan -ScanType 3`):**
-  - `Vampire_Suite_14.4.0-rc.1_x64-setup.exe` — `found no threats` (exit code `0`)
+  - `Vampire_Suite_14.4.1-rc.1_x64-setup.exe` — `found no threats` (exit code `0`)
   - `Vampire_Suite_14.0.0-rc.1_Android_arm64.apk` — `found no threats` (exit code `0`)
 
 ---

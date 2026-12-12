@@ -7,7 +7,7 @@
 **Элегантный комбайн для Windows и Android: персонализация Discord Rich Presence, анимированный интерфейс на видео-обоях, медиа-галерея и облачная Витрина тем**
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v14.4.0--rc.1-e11d48?style=for-the-badge" alt="Release v14.4.0-rc.1" />
+  <img src="https://img.shields.io/badge/Release-v14.4.1--rc.1-e11d48?style=for-the-badge" alt="Release v14.4.1-rc.1" />
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0ea5e9?style=for-the-badge&logo=windows&logoColor=white" alt="Windows x64" />
   <img src="https://img.shields.io/badge/Android-ARM64%20APK-10b981?style=for-the-badge&logo=android&logoColor=white" alt="Android ARM64 APK" />
   <img src="https://img.shields.io/badge/License-Proprietary%20Freeware-9333ea?style=for-the-badge" alt="Proprietary Freeware" />
@@ -31,19 +31,19 @@
 
 ## ⚡ Скачать и установить
 
-> **Актуальная версия:** `v14.4.0-rc.1` (Windows) / `v14.0.0-rc.1` (Android) · **Windows 10/11 (x64)** & **Android 7.0+ (ARM64)**  
-> **Windows Setup:** `Vampire_Suite_14.4.0-rc.1_x64-setup.exe` (`14.56 МБ`) · **Android APK:** `Vampire_Suite_14.0.0-rc.1_Android_arm64.apk` (`17.63 МБ`)
+> **Актуальная версия:** `v14.4.1-rc.1` (Windows) / `v14.0.0-rc.1` (Android) · **Windows 10/11 (x64)** & **Android 7.0+ (ARM64)**  
+> **Windows Setup:** `Vampire_Suite_14.4.1-rc.1_x64-setup.exe` (`14.56 МБ`) · **Android APK:** `Vampire_Suite_14.0.0-rc.1_Android_arm64.apk` (`17.63 МБ`)
 
 <div align="center">
 
-[![Download Windows Setup](https://img.shields.io/badge/⬇%20Скачать%20Windows%20v14.4.0--rc.1-e11d48?style=for-the-badge&logo=windows&logoColor=white)](https://yadi.sk/d/T5dTxD8Ill-pNw)
+[![Download Windows Setup](https://img.shields.io/badge/⬇%20Скачать%20Windows%20v14.4.1--rc.1-e11d48?style=for-the-badge&logo=windows&logoColor=white)](https://yadi.sk/d/Wc7y7luC6JsKzw)
 [![Download Android APK](https://img.shields.io/badge/📱%20Скачать%20Android%20APK%20v14.0.0--rc.1-10b981?style=for-the-badge&logo=android&logoColor=white)](https://yadi.sk/d/OhPB_PX3GriGqQ)
 [![Verify Checksum](https://img.shields.io/badge/🛡%20Проверить%20SHA--256%20%26%20VirusTotal-1e1b4b?style=for-the-badge)](SECURITY.md)
 
 </div>
 
-1. **Для Windows ПК:** скачайте **`Vampire_Suite_14.4.0-rc.1_x64-setup.exe`** — **Нативный C++ 3D Liquid Glass Dynamic Island**: объёмный **3D-пузырёк с магнитным притяжением и растягиванием формы к курсору**, 3D-кромка и неоновый прогресс-бар трека, сжатие в **Micro-Notch `148×30`** (`Сжать S / M`, ресайз `◢`), живое размытие фона (`0–14px`), синхронизация Discord RPC (18s IPC) и авто-обновление без ручного закрытия трея.
-2. **Для Android:** скачайте подписанный **`Vampire_Suite_13.2.0-rc.1_Android_arm64.apk`** с адаптивной иконкой, **перехватом музыки (`MediaSession` → Discord RPC + Капсула)**, оптимизацией под системные капсулы (**Honor Magic Capsule / Realme Mini Capsule / Xiaomi HyperIsland / Android Live**), плиткой быстрых настроек и `Share Intent`.
+1. **Для Windows ПК:** скачайте **`Vampire_Suite_14.4.1-rc.1_x64-setup.exe`** — **Нативный C++ 3D Liquid Glass Dynamic Island**: объёмный **3D-пузырёк с магнитным притяжением и растягиванием формы к курсору**, **нулевой простой CPU/GPU (`dirty-frame skip`)**, возврат **Windows Direct-Flip (`MPO`)** в играх (`ShowWindow(SW_HIDE)` / компактный сквозной бейдж `118×24`), пауза видео-обоев при потере фокуса и авто-обновление в 1 клик.
+2. **Для Android:** скачайте подписанный **`Vampire_Suite_14.0.0-rc.1_Android_arm64.apk`** с адаптивной иконкой, **перехватом музыки (`MediaSession` → Discord RPC + Капсула)**, оптимизацией под системные капсулы (**Honor Magic Capsule / Realme Mini Capsule / Xiaomi HyperIsland / Android Live**), плиткой быстрых настроек и `Share Intent`.
 3. Перед запуском вы можете за 10 секунд сверить контрольную сумму **SHA-256** или прогнать файл через **VirusTotal** — подробная инструкция в [SECURITY.md](SECURITY.md).
 
 <details>
