@@ -4,6 +4,13 @@ All notable user-facing updates for **Vampire Suite**.
 
 ---
 
+## [14.3.1-rc.1] — Direct Tauri IPC WebP→PNG Decoder & RPC Cover Instant Fallback
+### Fixed
+- **Убран квадрат `[V]` на карточках Discord RPC с `cdn.rule34.gg` (`.webp`):**
+  - Обратная передача декодированного PNG из WebView2 переведена с `fetch` на прямой Tauri IPC (`capsule_set_decoded_media`), добавлен `OPTIONS` CORS на `:37131`, а до завершения декодирования WebP в PNG Остров временно показывает локальный fallback-арт вместо сырого WebP, который не читается стандартным WIC без системного расширения.
+
+---
+
 ## [14.3.0-rc.1] — Shrinkable Zero-Waste C++ Island, Live Blur Backgrounds, Full UI Sync & RPC Artwork Fix
 ### Fixed & Improved
 - **Сжатие и компактность без пустого места:**
