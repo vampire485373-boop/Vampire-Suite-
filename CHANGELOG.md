@@ -4,6 +4,18 @@ All notable user-facing updates for **Vampire Suite**.
 
 ---
 
+## [14.4.0-rc.1] — 3D Magnetic Liquid Bubble, Music Progress Bar, RPC Sync & Smart Installer
+### Added & Fixed
+- **Настоящий 3D Liquid Bubble + притяжение к мышке (`main.cpp`):**
+  - Добавлено магнитное поле вокруг капсулы (`~95px`): при подведении курсора пузырёк плавно **меняет форму (C1-кривая Безье) и слегка тянется в сторону мыши**, а его диагональный 3D-блик и 3D-кромка подстраиваются под угол курсора.
+  - Усилен 3D-объём: нижняя стеклянная толщина (3D lip), 4-ступенчатая падающая тень, 3D-глянец обложки и **неоновая полоска прогресса воспроизведения трека** (`position_sec / duration_sec`).
+- **Синхронизация карточек Discord RPC и Острова (`rpc.rs`):**
+  - Минимальный интервал авто-ротации на Discord IPC увеличен до `18с`, чтобы клиент Discord не отбрасывал обновления по rate-limit и всегда показывал ту же карточку, что и Остров.
+- **Умный установщик (`VampireInstaller/src/main.rs`):**
+  - Перед распаковкой и удалением инсталлятор теперь автоматически закрывает `vampire_capsule.exe`, `vampire-suite.exe` и `vampire_game_host.exe` — обновление по OTA проходит в 1 клик без ручного закрытия процессов в трее.
+
+---
+
 ## [14.3.1-rc.1] — Direct Tauri IPC WebP→PNG Decoder & RPC Cover Instant Fallback
 ### Fixed
 - **Убран квадрат `[V]` на карточках Discord RPC с `cdn.rule34.gg` (`.webp`):**
